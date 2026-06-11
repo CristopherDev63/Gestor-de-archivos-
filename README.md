@@ -94,6 +94,17 @@ reglas:
     extensiones: []
 ```
 
+## Documentación técnica
+
+Consulta la documentación detallada en [`docs/`](docs/README.md):
+
+- [`01_arquitectura.md`](docs/01_arquitectura.md) — Arquitectura y flujo de datos
+- [`02_configuracion.md`](docs/02_configuracion.md) — Carga de configuración
+- [`03_contratos_pydantic.md`](docs/03_contratos_pydantic.md) — Modelos Pydantic
+- [`04_errores.md`](docs/04_errores.md) — Excepciones personalizadas
+- [`05_main.md`](docs/05_main.md) — Punto de entrada
+- [`06_escalabilidad.md`](docs/06_escalabilidad.md) — Guía de escalabilidad
+
 ## Estructura del proyecto
 
 ```
