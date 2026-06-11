@@ -1,0 +1,138 @@
+# =============================================================================
+# Configuración del Gestor Inteligente de Descargas
+# =============================================================================
+# Este archivo define cómo se organizarán los archivos detectados en la
+# carpeta de descargas. Puedes modificar los valores según tus necesidades.
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# Carpeta de origen
+# ---------------------------------------------------------------------------
+# Ruta de la carpeta que el programa va a vigilar en busca de archivos nuevos.
+# Puedes usar rutas relativas (como "./descargas") o absolutas
+# (como "/Users/tu-usuario/Downloads").
+carpeta_origen: "./descargas"
+
+# ---------------------------------------------------------------------------
+# Modo de prueba
+# ---------------------------------------------------------------------------
+# Activa esta opción para probar el programa sin afectar tus archivos reales.
+# Cuando está habilitado, el programa usará el directorio de pruebas en lugar
+# de la carpeta de origen real, y puedes ejecutar un script que crea archivos
+# de ejemplo para verificar que todo funciona correctamente.
+# ---------------------------------------------------------------------------
+test:
+  # Activar o desactivar el modo de prueba (true = activado, false = desactivado).
+  habilitado: false
+
+  # Directorio donde se realizarán las pruebas.
+  # El programa creará este directorio si no existe.
+  directorio_pruebas: "./test_descargas"
+
+  # Crear archivos de ejemplo automáticamente al ejecutar el modo de prueba.
+  # Si está en true, el programa generará archivos de distintas extensiones
+  # dentro del directorio de pruebas para que puedas ver cómo se organizan.
+  crear_ejemplos: true
+
+# ---------------------------------------------------------------------------
+# Reglas de organización
+# ---------------------------------------------------------------------------
+# Cada regla tiene:
+#   - nombre:     Un identificador para la regla (solo informativo).
+#   - carpeta:    Nombre de la subcarpeta donde se moverán los archivos.
+#   - extensiones: Lista de extensiones que pertenecen a esta categoría.
+#
+# El programa creará automáticamente las carpetas si no existen.
+# Los archivos que no coincidan con ninguna extensión se ignorarán.
+# ---------------------------------------------------------------------------
+reglas:
+  # ---- Imágenes ----
+  - nombre: "Imágenes"
+    carpeta: "imagenes"
+    extensiones:
+      - ".jpg"
+      - ".jpeg"
+      - ".png"
+      - ".gif"
+      - ".bmp"
+      - ".svg"
+      - ".webp"
+      - ".ico"
+
+  # ---- Documentos ----
+  - nombre: "Documentos"
+    carpeta: "documentos"
+    extensiones:
+      - ".pdf"
+      - ".doc"
+      - ".docx"
+      - ".xls"
+      - ".xlsx"
+      - ".ppt"
+      - ".pptx"
+      - ".txt"
+      - ".csv"
+      - ".md"
+
+  # ---- Videos ----
+  - nombre: "Videos"
+    carpeta: "videos"
+    extensiones:
+      - ".mp4"
+      - ".mkv"
+      - ".avi"
+      - ".mov"
+      - ".wmv"
+      - ".flv"
+      - ".webm"
+      - ".m4v"
+
+  # ---- Música ----
+  - nombre: "Música"
+    carpeta: "musica"
+    extensiones:
+      - ".mp3"
+      - ".wav"
+      - ".flac"
+      - ".aac"
+      - ".ogg"
+      - ".wma"
+      - ".m4a"
+
+  # ---- Archivos comprimidos ----
+  - nombre: "Comprimidos"
+    carpeta: "comprimidos"
+    extensiones:
+      - ".zip"
+      - ".rar"
+      - ".tar"
+      - ".tar.gz"
+      - ".tgz"
+      - ".7z"
+      - ".gz"
+
+  # ---- Programas / Ejecutables ----
+  - nombre: "Programas"
+    carpeta: "programas"
+    extensiones:
+      - ".exe"
+      - ".msi"
+      - ".dmg"
+      - ".pkg"
+      - ".AppImage"
+      - ".deb"
+      - ".rpm"
+
+  # ---- Categoría por defecto (atrapar todo lo demás) ----
+  # Los archivos con extensiones no listadas arriba se moverán aquí.
+  # Si no quieres esta categoría, simplemente bórrala o deja la lista
+  # de extensiones vacía y el programa ignorará los archivos no clasificados.
+  - nombre: "Otros"
+    carpeta: "otros"
+    extensiones:
+      - ".iso"
+      - ".img"
+      - ".torrent"
+      - ".nfo"
+      - ".log"
+      - ".tmp"
