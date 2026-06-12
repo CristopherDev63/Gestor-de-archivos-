@@ -36,5 +36,51 @@ def generador_test() -> None:
     print("[TEST] Archivos de prueba creados correctamente.")
 
 
+def escanear_archivos(ruta: str) -> list[Path]:
+    """
+    Escanea todos los archivos dentro de la ruta especificada.
+
+    Args:
+        ruta: Ruta del directorio a escanear.
+
+    Returns:
+        Lista de objetos Path de los archivos encontrados.
+    """
+    directorio = Path(ruta)
+    if not directorio.exists():
+        return []
+    return [archivo for archivo in directorio.rglob("*") if archivo.is_file()]
+
+
+def clasificar_archivos(archivos: list[Path], reglas: list[dict]) -> dict[str, list[Path]]:
+    """
+    Clasifica los archivos escaneados según las extensiones de cada regla.
+
+    Args:
+        archivos: Lista de archivos escaneados.
+        reglas: Lista de reglas con 'nombre' y 'extensiones'.
+
+    Returns:
+        Diccionario con nombre de regla como clave y lista de archivos
+        que coinciden como valor.
+    """
+    clasificacion: dict[str, list[Path]] = {}
+
+    for regla in reglas:
+        nombre = regla["nombre"]
+        extensiones = regla["extensiones"]
+        coincidentes = [
+            archivo
+            for archivo in archivos
+            if archivo.suffix.lower() in extensiones
+        ]
+        if coincidentes:
+            clasificacion[nombre] = coincidentes
+
+    return clasificacion
+
+
 if __name__ == "__main__":
-    generador_test()
+    # generador_test()
+
+    print(escanear_archivos(CARPETA_ORIGEN))
