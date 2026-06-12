@@ -1,4 +1,4 @@
-"""Funciones para cargar y validar la configuración del gestor de descargas."""
+"""Funciones para cargar y validar la configuración del gestor de archivo inteligente."""
 
 from pathlib import Path
 
@@ -15,8 +15,7 @@ def carga_data(ruta: Path = RUTA_CONFIG) -> dict:
     como un diccionario.
 
     Args:
-        ruta: Ruta al archivo de configuración. Por defecto usa la
-              constante RUTA_CONFIG.
+        ruta: Ruta al archivo de configuración.
 
     Returns:
         Diccionario con los datos de configuración.
@@ -25,7 +24,3 @@ def carga_data(ruta: Path = RUTA_CONFIG) -> dict:
         data: dict = yaml.safe_load(archivo)
     return data
 
-
-def verificacion_de_datos() -> None:
-    """Valida los datos de configuración cargados."""
-    pass

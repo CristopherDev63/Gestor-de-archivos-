@@ -1,8 +1,5 @@
-"""Modelos y contratos de datos del gestor de descargas."""
+"""Modelos y contratos de datos del gestor de archivo inteligente."""
 
-from pathlib import Path
-
-import yaml
 from pydantic import BaseModel, Field
 
 from src import errores

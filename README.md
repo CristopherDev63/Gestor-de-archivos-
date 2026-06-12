@@ -1,4 +1,4 @@
-# Gestor Inteligente de Descargas
+# Gestor de Archivo Inteligente
 
 Sistema que organiza automáticamente los archivos detectados en una carpeta de descargas, moviéndolos a subcarpetas según su tipo (extensión), basándose en reglas definidas en un archivo de configuración YAML.
 
@@ -20,7 +20,7 @@ Sistema que organiza automáticamente los archivos detectados en una carpeta de 
 1. Clona el repositorio:
    ```bash
    git clone <url-del-repositorio>
-   cd gestor_descargas
+   cd gestor_carpetas
    ```
 
 2. Crea y activa un entorno virtual:
@@ -108,7 +108,7 @@ Consulta la documentación detallada en [`docs/`](docs/README.md):
 ## Estructura del proyecto
 
 ```
-gestor_descargas/
+gestor_carpetas/
 ├── src/
 │   ├── __init__.py
 │   ├── main.py

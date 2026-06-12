@@ -28,7 +28,7 @@
 ## Estructura recomendada a futuro
 
 ```
-gestor_descargas/
+gestor_carpetas/
 ├── config.yaml
 ├── requirements.txt
 ├── README.md

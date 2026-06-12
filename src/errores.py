@@ -1,8 +1,8 @@
-"""Excepciones personalizadas del gestor de descargas."""
+"""Excepciones personalizadas del gestor de archivo inteligente."""
 
 
 class ErrorGestor(Exception):
-    """Excepción base del gestor de descargas."""
+    """Excepción base del gestor de archivo inteligente."""
     pass
 
 

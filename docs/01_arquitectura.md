@@ -2,7 +2,7 @@
 
 ## Visión general
 
-El gestor de descargas sigue una arquitectura modular con separación clara de responsabilidades. Cada módulo dentro de `src/` tiene un propósito único y bien definido.
+El gestor de archivo inteligente sigue una arquitectura modular con separación clara de responsabilidades. Cada módulo dentro de `src/` tiene un propósito único y bien definido.
 
 ```
 src/
