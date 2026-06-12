@@ -69,11 +69,7 @@ def clasificar_archivos(archivos: list[Path], reglas: list[dict]) -> dict[str, l
     for regla in reglas:
         nombre = regla["nombre"]
         extensiones = regla["extensiones"]
-        coincidentes = [
-            archivo
-            for archivo in archivos
-            if archivo.suffix.lower() in extensiones
-        ]
+        coincidentes = [archivo for archivo in archivos if archivo.suffix.lower() in extensiones]
         if coincidentes:
             clasificacion[nombre] = coincidentes
 
