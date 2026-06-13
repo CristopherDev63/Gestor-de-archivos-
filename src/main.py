@@ -76,7 +76,33 @@ def clasificar_archivos(archivos: list[Path], reglas: list[dict]) -> dict[str, l
     return clasificacion
 
 
-if __name__ == "__main__":
-    # generador_test()
+def crear_directorios_destino(clasificacion: dict[str, list[Path]], reglas: list[dict], destino_base: str) -> None:
+    """
+    Crea los directorios de destino dentro de la carpeta base
+    según las categorías de la clasificación.
 
-    print(escanear_archivos(CARPETA_ORIGEN))
+    Args:
+        clasificacion: Diccionario con nombre de regla como clave
+                       y lista de archivos como valor.
+        reglas: Lista de reglas para obtener el nombre de cada carpeta.
+        destino_base: Ruta base donde se crearán los subdirectorios.
+    """
+    base = Path(destino_base)
+    nombre_a_carpeta = {r["nombre"]: r["carpeta"] for r in reglas}
+
+    for nombre_categoria in clasificacion:
+        carpeta = nombre_a_carpeta.get(nombre_categoria)
+        if carpeta is None:
+            continue
+        ruta_destino = base / carpeta
+        try:
+            ruta_destino.mkdir(parents=True, exist_ok=True)
+            print(f"[DIR] Creado: {ruta_destino}")
+        except OSError as e:
+            raise errores.ErrorCrearCarpeta(
+                f"No se pudo crear la carpeta {ruta_destino}: {e}"
+            ) from e
+
+
+if __name__ == "__main__":
+    generador_test()
