@@ -149,4 +149,22 @@ def mover_archivos(
 
 
 if __name__ == "__main__":
-    generador_test()
+    ruta_origen = TEST_DIRECTORIO if TEST_HABILITADO else CARPETA_ORIGEN
+
+    if TEST_HABILITADO:
+        generador_test()
+
+    archivos = escanear_archivos(ruta_origen)
+    print(f"[INFO] Archivos encontrados: {len(archivos)}")
+
+    if not archivos:
+        print("[INFO] No hay archivos para organizar.")
+        sys.exit(0)
+
+    clasificacion = clasificar_archivos(archivos, REGLAS)
+    print(f"[INFO] Categorías detectadas: {len(clasificacion)}")
+
+    crear_directorios_destino(clasificacion, REGLAS, ruta_origen)
+
+    resultado = mover_archivos(clasificacion, REGLAS, ruta_origen)
+    print(f"[INFO] Movidos: {len(resultado['ok'])} | Fallos: {len(resultado['fallos'])}")
