@@ -1,5 +1,6 @@
 """Punto de entrada del gestor de archivo inteligente."""
 
+import shutil
 import sys
 from pathlib import Path
 
