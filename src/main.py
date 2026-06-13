@@ -105,5 +105,48 @@ def crear_directorios_destino(clasificacion: dict[str, list[Path]], reglas: list
             ) from e
 
 
+def mover_archivos(
+    clasificacion: dict[str, list[Path]],
+    reglas: list[dict],
+    destino_base: str,
+) -> dict[str, list[Path]]:
+    """
+    Mueve los archivos clasificados a sus carpetas de destino.
+
+    Args:
+        clasificacion: {nombre_categoria: [archivos_origen]}
+        reglas: Lista de reglas con 'nombre' y 'carpeta'.
+        destino_base: Ruta base donde están las subcarpetas.
+
+    Returns:
+        Diccionario con 'ok' y 'fallos'.
+    """
+    base = Path(destino_base)
+    nombre_a_carpeta = {r["nombre"]: r["carpeta"] for r in reglas}
+    ok: list[Path] = []
+    fallos: list[Path] = []
+
+    for nombre_categoria, archivos in clasificacion.items():
+        carpeta = nombre_a_carpeta.get(nombre_categoria)
+        if carpeta is None:
+            fallos.extend(archivos)
+            continue
+
+        destino_carpeta = base / carpeta
+        destino_carpeta.mkdir(parents=True, exist_ok=True)
+
+        for archivo in archivos:
+            destino = destino_carpeta / archivo.name
+            try:
+                shutil.move(str(archivo), str(destino))
+                ok.append(destino)
+            except (OSError, shutil.Error) as e:
+                raise errores.ErrorSistemaArchivos(
+                    f"No se pudo mover {archivo.name} a {destino_carpeta}: {e}"
+                ) from e
+
+    return {"ok": ok, "fallos": fallos}
+
+
 if __name__ == "__main__":
     generador_test()
